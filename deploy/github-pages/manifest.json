@@ -1,19 +1,19 @@
 {
     "schema_version":  "1.0",
-    "packaged_at_asia_shanghai":  "20261113-112809",
-    "product_version":  "v1.0.17",
+    "packaged_at_asia_shanghai":  "20261201-211123",
+    "product_version":  "v1.0.18",
     "entry":  "index.html",
-    "bytes":  1850504,
-    "sha256":  "951913A11024F9DE27E411BEC7C8656BBB42887283815D9F48F806AC62AF6766",
+    "bytes":  1954060,
+    "sha256":  "F0B565AC2D0D6EF539B3695D95859398A2A2500627D1B7C2D5FE95BD17682CD9",
     "execution_mode":  "browser-local-config-core",
     "mcp_protocol_endpoint":  false,
     "source_snapshot":  {
                             "schema_version":  1,
-                            "sha256":  "3affb1531d8334a75daefa6277379b86322fd5ed8bdda67c4b393d03f9707f00",
+                            "sha256":  "9465e09893597c10a06148157673bbdd9c1d5ae7a7785ce65b644f78f3b4b5ba",
                             "files":  [
                                           {
                                               "path":  "apps/mcp-server/package.json",
-                                              "sha256":  "b93df50cafe3d78640f5a3117bd9a7b62964f1aecc9510f561b0c6ddb82cc980"
+                                              "sha256":  "8429aeb6387ea8022b0d351384ebb9a42bad3060c5a3062ed77d9fdd6b22f25b"
                                           },
                                           {
                                               "path":  "apps/mcp-server/src/app-resource.js",
@@ -53,7 +53,7 @@
                                           },
                                           {
                                               "path":  "apps/mcp-server/ui/src/mcp-shell-entry.js",
-                                              "sha256":  "60deb5f61bf0059306507562c9a5b0e87b4381e2d1ee06a59311c4fe9a8b9d3a"
+                                              "sha256":  "097a004dd873bb96721ca07f4b11961e9e329b099581b530c489a2326420b1fc"
                                           },
                                           {
                                               "path":  "apps/mcp-server/ui/src/mcp-shell.css",
@@ -288,12 +288,28 @@
                                               "sha256":  "d76fb417d4c61a2031afaddd440703887a391533e7973fd2f56fd9ac27727f07"
                                           },
                                           {
+                                              "path":  "apps/web/strategy-lab/standalone-entry.js",
+                                              "sha256":  "07ae35d6245efa15766fbf484d92b8a970f98208985f78bf389bfd638644388e"
+                                          },
+                                          {
+                                              "path":  "apps/web/strategy-lab/strategy-lab.js",
+                                              "sha256":  "cc19b8cbde2f870460f7fb9b0b4a44400e6de47264846426e5fcc7897d6f7b32"
+                                          },
+                                          {
+                                              "path":  "apps/web/strategy-lab/validate-case.generated.js",
+                                              "sha256":  "bbd5611f9182544e3a2c755e6103686b31e8807b451070bfc67f6521ac7f9e9b"
+                                          },
+                                          {
+                                              "path":  "docs/strategy-capacity-model.md",
+                                              "sha256":  "c50e8d4d4a227e6f8d99f3738d11d8f0b28694268a09e1b3247365b8628fc3a5"
+                                          },
+                                          {
                                               "path":  "package-lock.json",
                                               "sha256":  "97a1fc2137985cfb3ec29acdc223d73fd44f7a6c1b53e459c769edcbaf292eb6"
                                           },
                                           {
                                               "path":  "package.json",
-                                              "sha256":  "65688b8e1caff24ed739da91c92d68d292dfbb49b9bb1e7585d88c5f6f8511d2"
+                                              "sha256":  "1b2d651172e301609db35a5ae1f339e21a56d4edd74e613fe1b4352298ce2b57"
                                           },
                                           {
                                               "path":  "packages/config-core/package.json",
@@ -302,6 +318,10 @@
                                           {
                                               "path":  "packages/config-core/src/analyze-performance-evidence.js",
                                               "sha256":  "766a02033819e6f28004ffe42191a941b5aa7c03bc51fa3ed4c4335c5d741e43"
+                                          },
+                                          {
+                                              "path":  "packages/config-core/src/assess-training-strategy.js",
+                                              "sha256":  "a65b74a1a3d2543efb3f5afc7e31571174c5da7ee3b45a9b11ebd0d271fa0e01"
                                           },
                                           {
                                               "path":  "packages/config-core/src/compose-analysis-report.js",
@@ -317,7 +337,7 @@
                                           },
                                           {
                                               "path":  "packages/config-core/src/index.js",
-                                              "sha256":  "ee7863220a66f0d25a6018482b3dc759c1c8b7532cdbe1a89933114144a9e76c"
+                                              "sha256":  "8972c9d3c0653329fe15ccd5f31cba7537b0de6cb26f702632ce9dc4c3aefc18"
                                           },
                                           {
                                               "path":  "packages/config-core/src/page-rules.js",
@@ -341,7 +361,11 @@
                                           },
                                           {
                                               "path":  "packages/config-core/src/quick-assessment.js",
-                                              "sha256":  "ad7d19ad7a53258e0192a423c24ea7a38f42206122d3295e6686b1931f0aeb39"
+                                              "sha256":  "cb79c40bc9a5423414744cba44505bc2401c7c633ee3f700feb9d349489a53bc"
+                                          },
+                                          {
+                                              "path":  "packages/config-core/src/resolve-memory-strategy.js",
+                                              "sha256":  "dc294150a7a00810c8e17daf30c763149e1d1f5f1033ab4bf5e676a66b4037f1"
                                           },
                                           {
                                               "path":  "packages/config-core/src/result.js",
@@ -356,12 +380,20 @@
                                               "sha256":  "88a92a06043de351d855bfa9956b8e949809204a3f17110e2532d3052f893d9a"
                                           },
                                           {
+                                              "path":  "packages/config-core/src/simulate-training-memory.js",
+                                              "sha256":  "de6b914f23f3ac8ac03e9b7babeb5abf5f26521f517303a949994f84e5a34b59"
+                                          },
+                                          {
                                               "path":  "packages/config-core/src/source-text-diff.js",
                                               "sha256":  "b6b5e9b3e994ba30d2b01587dbce0e0adcc9c0b3fd5cd6da3719def0eba941f8"
                                           },
                                           {
                                               "path":  "packages/config-core/src/static-strategy-suggestions.js",
                                               "sha256":  "ae9686d14a62bd8e689cc8cbc2877841d4e27785a3fd1bba1addaf4b59a0f420"
+                                          },
+                                          {
+                                              "path":  "packages/config-core/src/strategy-demo-case.js",
+                                              "sha256":  "7c4ab0f47cc1ce22fb44c6670dab73776412486a4130d954a252e59a31df95d2"
                                           },
                                           {
                                               "path":  "packages/config-core/src/suggest-config-fixes.js",
@@ -401,7 +433,7 @@
                                           },
                                           {
                                               "path":  "packages/contracts/src/index.js",
-                                              "sha256":  "96de69174d07fcc58d9b9c52beec0034e68abcc8655f6285121e6c703e4cc958"
+                                              "sha256":  "f7777befc820a67e769c5797b4f1336e88c70d1d16131313b0f81d0a6b613348"
                                           },
                                           {
                                               "path":  "packages/contracts/test/contracts.test.js",
@@ -409,7 +441,11 @@
                                           },
                                           {
                                               "path":  "packages/contracts/tool-result-v1.schema.json",
-                                              "sha256":  "0406cc8464a2f16f1592f7b5a5b984c32dd283391e82df67ebe85ab680250f2c"
+                                              "sha256":  "e421eb467201c1a31cf623321b77ab049e6358ad88349738bda03548f02b8a56"
+                                          },
+                                          {
+                                              "path":  "packages/contracts/training-capacity-case-v1.schema.json",
+                                              "sha256":  "fbd814d5ac0406509dac99757794e2f1e0ba01ada4f4e33487e7633da2c09b18"
                                           },
                                           {
                                               "path":  "packages/contracts/training-config-v1.schema.json",
@@ -417,7 +453,7 @@
                                           },
                                           {
                                               "path":  "tools/demo-source-fingerprint.cjs",
-                                              "sha256":  "f1b8edb468fa8b2c70420018f095a2f60d66b1a8262349e8cb49aeff0b50d8a5"
+                                              "sha256":  "41bb9330fd9ccde57c3667e97f2067876257843aadcad52a996cf75ed2ee7f6e"
                                           },
                                           {
                                               "path":  "tools/package-github-pages.ps1",

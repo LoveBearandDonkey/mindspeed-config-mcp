@@ -4,6 +4,7 @@ const path = require('node:path');
 const {createHash} = require('node:crypto');
 const WORKBENCH_INPUTS = [
   'apps/web/config-relation-plane-baseline', 'apps/mcp-server/ui/src',
+  'apps/web/strategy-lab', 'docs/strategy-capacity-model.md',
   'apps/mcp-server/vite.config.js', 'apps/mcp-server/src/app-resource.js',
   'apps/mcp-server/package.json', 'packages/config-core/src', 'packages/config-core/package.json',
   'packages/contracts', 'package.json', 'package-lock.json',

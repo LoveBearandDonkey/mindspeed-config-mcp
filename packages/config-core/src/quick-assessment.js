@@ -152,6 +152,10 @@ export function quickAssessment({ tool, status, errors, warnings, suggestions, d
       "容量为 theoretical，不是实测峰值。");
   }
 
+  if (tool === 'assess_training_strategy') return assessment('estimated',
+    `已计算 ${data.candidates.length} 个策略候选；优先验证 ${data.priority_candidate ?? '暂无'}。`,
+    warnings.map(diagnosticEvidence), '核对范围与峰值对象，再补充运行证据和验证计划。',
+    '仅覆盖已提供的事件与耗时；合成案例不是实测，不保证真实训练不 OOM。');
   const firstWarning = warnings[0];
   const firstSuggestion = suggestions.find(({ kind }) => kind === "suggestion");
   const evidence = firstWarning ? [diagnosticEvidence(firstWarning)] : firstSuggestion

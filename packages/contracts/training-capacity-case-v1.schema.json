@@ -1,0 +1,477 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mindspeed.example/schemas/training-capacity-case-v1.schema.json",
+  "title": "Version-bound training strategy residency case",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "revision",
+    "data_level",
+    "backend",
+    "device",
+    "objective",
+    "coverage",
+    "ranks",
+    "modules",
+    "candidates",
+    "evidence"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "data_level": {
+      "enum": [
+        "synthetic",
+        "model-informed"
+      ]
+    },
+    "backend": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "version",
+        "source_ref"
+      ],
+      "properties": {
+        "name": {
+          "enum": [
+            "Megatron",
+            "FSDPTurbo"
+          ]
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_ref": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "device": {
+      "type": "string",
+      "minLength": 1
+    },
+    "objective": {
+      "type": "string",
+      "minLength": 1
+    },
+    "coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "complete",
+        "phases",
+        "missing"
+      ],
+      "properties": {
+        "complete": {
+          "type": "boolean"
+        },
+        "phases": {
+          "type": "array",
+          "maxItems": 30,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "missing": {
+          "type": "array",
+          "maxItems": 100,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "ranks": {
+      "type": "array",
+      "maxItems": 1024,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "stage",
+          "host_id",
+          "capacity_bytes",
+          "safety_bytes",
+          "host_capacity_bytes"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "stage": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "host_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "capacity_bytes": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "safety_bytes": {
+            "type": "number",
+            "minimum": 0
+          },
+          "host_capacity_bytes": {
+            "type": "number",
+            "minimum": 0
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "modules": {
+      "type": "array",
+      "maxItems": 10000,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "path",
+          "type",
+          "layer",
+          "rank",
+          "boundary",
+          "policies",
+          "source_ref"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "type": {
+            "type": "string",
+            "minLength": 1
+          },
+          "layer": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "rank": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "boundary": {
+            "type": "string",
+            "minLength": 1
+          },
+          "policies": {
+            "type": "array",
+            "maxItems": 3,
+            "items": {
+              "enum": [
+                "keep",
+                "recompute",
+                "swap"
+              ]
+            }
+          },
+          "source_ref": {
+            "type": "string",
+            "minLength": 1
+          },
+          "parent_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "candidates": {
+      "type": "array",
+      "maxItems": 30,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "revision",
+          "rules",
+          "events",
+          "tasks",
+          "changes"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "rules": {
+            "type": "array",
+            "maxItems": 1000,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "scope",
+                "target",
+                "policy"
+              ],
+              "properties": {
+                "scope": {
+                  "enum": [
+                    "instance",
+                    "type"
+                  ]
+                },
+                "target": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "policy": {
+                  "enum": [
+                    "keep",
+                    "recompute",
+                    "swap"
+                  ]
+                }
+              }
+            }
+          },
+          "events": {
+            "type": "array",
+            "maxItems": 20000,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "object_id",
+                "storage_id",
+                "module_id",
+                "rank",
+                "microbatch",
+                "stage",
+                "space",
+                "kind",
+                "start_ms",
+                "end_ms",
+                "bytes",
+                "source_ref"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "object_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "storage_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "module_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "rank": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "microbatch": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "stage": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "space": {
+                  "enum": [
+                    "device",
+                    "host"
+                  ]
+                },
+                "kind": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "start_ms": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "end_ms": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "bytes": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "source_ref": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          },
+          "tasks": {
+            "type": "array",
+            "maxItems": 10000,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "duration_ms",
+                "depends_on",
+                "source_ref"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "duration_ms": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "depends_on": {
+                  "type": "array",
+                  "maxItems": 1000,
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "source_ref": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          },
+          "changes": {
+            "type": "array",
+            "maxItems": 1000,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "path",
+                "before",
+                "after"
+              ],
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "before": {},
+                "after": {}
+              }
+            }
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "evidence": {
+      "type": "array",
+      "maxItems": 500,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "candidate_id",
+          "case_fingerprint",
+          "candidate_revision",
+          "backend_version",
+          "device",
+          "rank",
+          "step_ms",
+          "peak_bytes",
+          "precision_pass",
+          "source_ref",
+          "data_level"
+        ],
+        "properties": {
+          "candidate_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "case_fingerprint": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "candidate_revision": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "backend_version": {
+            "type": "string",
+            "minLength": 1
+          },
+          "device": {
+            "type": "string",
+            "minLength": 1
+          },
+          "rank": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "step_ms": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "peak_bytes": {
+            "type": "number",
+            "minimum": 0
+          },
+          "precision_pass": {
+            "type": "boolean"
+          },
+          "source_ref": {
+            "type": "string",
+            "minLength": 1
+          },
+          "data_level": {
+            "enum": [
+              "synthetic",
+              "measured"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

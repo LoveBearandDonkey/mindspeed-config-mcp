@@ -32,6 +32,14 @@ const composeAnalysisReportSchema = JSON.parse(fs.readFileSync(
 ));
 
 const ajv = new Ajv2020({ allErrors: true, strict: true });
+export const trainingCapacityCaseSchema = JSON.parse(fs.readFileSync(new URL('../training-capacity-case-v1.schema.json', import.meta.url), 'utf8'));
+const checkTrainingCapacityCase = ajv.compile(trainingCapacityCaseSchema);
+export function validateTrainingCapacityCase(value) { return outcome(checkTrainingCapacityCase(value), checkTrainingCapacityCase.errors); }
+export function assertTrainingCapacityCase(value) {
+  const result = validateTrainingCapacityCase(value);
+  if (!result.valid) throw new TypeError(JSON.stringify(result.errors));
+  return value;
+}
 const checkTrainingConfig = ajv.compile(trainingConfigSchema);
 const checkParseTrainingConfig = ajv.compile(parseTrainingConfigSchema);
 const checkToolResult = ajv.compile(toolResultSchema);

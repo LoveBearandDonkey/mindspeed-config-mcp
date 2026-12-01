@@ -1,5 +1,8 @@
 export { computeRankTopology } from "./compute-rank-topology.js";
 export { analyzePerformanceEvidence } from "./analyze-performance-evidence.js";
+export { assessTrainingStrategy, strategyCaseFingerprint, executionCriticalPath } from './assess-training-strategy.js';
+export { resolveMemoryStrategy } from './resolve-memory-strategy.js';
+export { simulateTrainingMemory } from './simulate-training-memory.js';
 export { composeAnalysisReport } from "./compose-analysis-report.js";
 export { estimateTrainingCapacity } from "./estimate-training-capacity.js";
 export { parseTrainingConfig } from "./parse-training-config.js";

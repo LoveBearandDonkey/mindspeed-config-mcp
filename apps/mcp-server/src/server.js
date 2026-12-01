@@ -5,6 +5,7 @@ import * as z from "zod/v4";
 
 import {
   analyzePerformanceEvidence,
+  assessTrainingStrategy,
   composeAnalysisReport,
   computeRankTopology,
   estimateTrainingCapacity,
@@ -16,6 +17,8 @@ import {
 } from "@mindspeed-config/config-core";
 import {
   assertAnalyzePerformanceEvidence,
+  assertTrainingCapacityCase,
+  trainingCapacityCaseSchema,
   assertComposeAnalysisReport,
   assertToolResult,
   assertParseTrainingConfig,
@@ -108,6 +111,12 @@ const WORKBENCH_TOOL_NAME = "open_config_workbench";
 const SERVER_INSTRUCTIONS = "快速检查训练脚本和模型配置时，Agent 先读取用户指定的文件内容，再调用当前 MCP 连接的 parse_training_config；检查返回的 data.mcp_invocation，不把本地计算或健康检查写成 V2 MCP 已调用。面向用户时须按 data.dialogue 组织为 4+1：① 读取与解析（读取总数、已映射数与分析缺口）；② 问题与待核对差异（MCP 约束判断表）；③ 建议方案；④ 还缺什么（补齐后的检查范围）；下一步帮助。③ 有方案时只展示 data.dialogue.solutions 中经过筛选的方案；没有方案时直接使用 solution_note 说明输入不足、待核对差异或当前无需调整，不向用户报告内部候选计数或绘制空方案表。问题表第三列只写本次 MCP 结果中的规则代码、约束和内部规则来源；Agent 另查的依据或发现标为 Agent 补充观察，不混入第三列。Agent 可据 MCP 缺口和文件事实另提补充建议，但须标明未经 MCP 复验，不算作工具推荐方案。下一步帮助直接使用 follow_up.prompt 面向用户提问，不加“MCP 原答复是”等转述；没有方案时不要求用户选序号，有一个方案时询问是否采用，有多个时请回复序号。依 tool_readiness 决定是否继续并行、Rank 与理论容量检查；未经授权不改源文件。";
 
 const TOOL_DEFINITIONS = Object.freeze([
+  {
+    name: 'assess_training_strategy', title: '评估细粒度训练策略',
+    description: '按版本化模块清单、驻留事件与任务依赖评估重计算和 swap 候选，返回各 Rank 峰值、范围差异、耗时依据、证据复核与下一步验证；不启动训练。',
+    inputSchema: z.fromJSONSchema(trainingCapacityCaseSchema),
+    assertInput: assertTrainingCapacityCase, run: assessTrainingStrategy, modelOnly: true, appCallable: true,
+  },
   {
     name: "validate_parallel_config",
     title: "校验 MindSpeed 并行配置",
@@ -362,7 +371,7 @@ export function createMcpServer({ webWorkbenchUrl = null } = {}) {
       inputSchema: definition.inputSchema,
       outputSchema,
       _meta: {
-        ui: { visibility: definition.modelOnly ? ["model"] : ["model", "app"] },
+        ui: { visibility: definition.modelOnly && !definition.appCallable ? ["model"] : ["model", "app"] },
       },
       annotations: {
         readOnlyHint: true,

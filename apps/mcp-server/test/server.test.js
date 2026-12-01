@@ -41,6 +41,7 @@ import {
 } from "../ui/src/mcp-validation-adapter.js";
 
 const ANALYSIS_TOOLS = [
+  "assess_training_strategy",
   "analyze_performance_evidence",
   "compose_analysis_report",
   "compute_rank_topology",
@@ -111,7 +112,7 @@ async function withClient(run) {
   }
 }
 
-test("MCP Server 注册九个计算 Tool 和七个可空输入的自定义界面入口", async () => {
+test("MCP Server 注册十个计算 Tool 和七个可空输入的自定义界面入口", async () => {
   await withClient(async (client) => {
     const response = await client.listTools();
     const names = response.tools.map((tool) => tool.name).sort();
@@ -136,7 +137,8 @@ test("计算 Tool 都返回简短结论和结构化结果", async () => {
     for (const name of ANALYSIS_TOOLS) {
       const response = await client.callTool({
         name,
-        arguments: name === "parse_training_config" ? PARSE_INPUT
+        arguments: name === "assess_training_strategy" ? (await import('../../../packages/config-core/src/strategy-demo-case.js')).createStrategyDemoCase()
+          : name === "parse_training_config" ? PARSE_INPUT
           : name === "plan_training_config" ? { schema_version: "1.0", resources: { total_ranks: 64, card_memory_gib: 64 }, goal: "memory-safe" }
           : name === "analyze_performance_evidence" ? { schema_version: "1.0",
             observed_config: createTrainingConfig({ model: { first_k_dense_layers: 4 } }),

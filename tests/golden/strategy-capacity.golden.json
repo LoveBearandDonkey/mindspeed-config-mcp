@@ -1,0 +1,81 @@
+{
+  "source": "docs/strategy-capacity-model.md",
+  "confidence": "theoretical",
+  "ranking": [
+    "B",
+    "A",
+    "C"
+  ],
+  "candidates": [
+    {
+      "id": "base",
+      "status": "rejected",
+      "regions": 0,
+      "peaks_gib": [
+        62,
+        62
+      ],
+      "host_gib": [
+        0,
+        0
+      ],
+      "predicted_step_ms": 100
+    },
+    {
+      "id": "A",
+      "status": "needs-evidence",
+      "regions": 24,
+      "peaks_gib": [
+        43.3,
+        43.3
+      ],
+      "host_gib": [
+        0,
+        0
+      ],
+      "predicted_step_ms": 128.8
+    },
+    {
+      "id": "B",
+      "status": "needs-evidence",
+      "regions": 24,
+      "peaks_gib": [
+        43,
+        43
+      ],
+      "host_gib": [
+        24,
+        24
+      ],
+      "predicted_step_ms": 112
+    },
+    {
+      "id": "C",
+      "status": "needs-evidence",
+      "regions": 48,
+      "peaks_gib": [
+        33.95,
+        33.95
+      ],
+      "host_gib": [
+        0,
+        0
+      ],
+      "predicted_step_ms": 157.6
+    },
+    {
+      "id": "custom",
+      "status": "rejected",
+      "regions": 1,
+      "peaks_gib": [
+        62,
+        61.15
+      ],
+      "host_gib": [
+        0,
+        0
+      ],
+      "predicted_step_ms": 101.2
+    }
+  ]
+}

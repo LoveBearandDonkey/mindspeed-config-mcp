@@ -1,6 +1,7 @@
 import { App } from "@modelcontextprotocol/ext-apps";
 import {
   computeRankTopology,
+  assessTrainingStrategy,
   composeAnalysisReport,
   estimateTrainingCapacity,
   parseTrainingConfig,
@@ -9,6 +10,7 @@ import {
   validateParallelConfig,
 } from "@mindspeed-config/config-core";
 import "@mcp-bridge/mcp-shell.css";
+import { installStrategyLauncher } from '../../../web/strategy-lab/strategy-lab.js';
 import {
   diffApplied,
   formatFillCoverageScore,
@@ -124,6 +126,7 @@ if (remoteServiceMode) {
 
   hostInteraction.beginConnection();
   remoteClient.connect().then(() => {
+    installStrategyLauncher((input) => callServerTool('assess_training_strategy', input), '远端 MCP · structuredContent');
     installParseAdapter(
       async (source) => callServerTool("parse_training_config", parseInput(source)),
       async (input) => callServerTool("validate_parallel_config", input),
@@ -169,6 +172,7 @@ if (remoteServiceMode) {
     console.error("MindSpeed Config Web Service:", error);
   });
 } else if (previewMode) {
+  installStrategyLauncher(assessTrainingStrategy, '本地纯计算预览 · 未调用 MCP');
   installPagesBridge({ parseTrainingConfig, validateParallelConfig });
   document.documentElement.dataset.mcpPreview = "local-core";
   installParseAdapter(
@@ -203,6 +207,7 @@ if (remoteServiceMode) {
   const app = new App({ name: "MindSpeed Config Plane", version: "0.1.0" });
   const hostInteraction = createMcpHostInteraction();
   let connected = false;
+  let strategyInstalled = false;
   let validationAdapter = null;
   let topologyAdapter = null;
   let fixesAdapter = null;
@@ -279,6 +284,10 @@ if (remoteServiceMode) {
     hostInteraction.beginConnection();
     connectionInFlight = app.connect().then(() => {
       connected = true;
+      if (!strategyInstalled) {
+        installStrategyLauncher((input) => callServerTool('assess_training_strategy', input), 'MCP App · structuredContent');
+        strategyInstalled = true;
+      }
       hostInteraction.connected();
       validationAdapter.refresh();
       topologyAdapter.refresh();

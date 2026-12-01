@@ -73,7 +73,7 @@ test("健康检查无需 Token，但 MCP 端点拒绝无 Token 请求", async ()
     assert.equal(healthBody.service, "mindspeed-config-mcp");
     assert.equal(healthBody.version, "0.1.0");
     assert.equal(healthBody.transport, "streamable-http");
-    assert.equal(healthBody.tools, 16);
+    assert.equal(healthBody.tools, 17);
     assert.ok(Number.isInteger(healthBody.uptime_seconds));
 
     const unauthorized = await fetch(`${base}/mcp`, {
@@ -328,6 +328,7 @@ test("携带 Bearer Token 的 Streamable HTTP 客户端可调用 Tool 并读取�
     const tools = await client.listTools();
     assert.deepEqual(tools.tools.map((tool) => tool.name).sort(), [
       "analyze_performance_evidence",
+      "assess_training_strategy",
       "compose_analysis_report",
       "compute_rank_topology",
       "estimate_training_capacity",

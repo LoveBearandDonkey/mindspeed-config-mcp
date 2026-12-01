@@ -30,7 +30,8 @@
         "estimate_training_capacity",
         "plan_training_config",
         "analyze_performance_evidence",
-        "compose_analysis_report"
+        "compose_analysis_report",
+        "assess_training_strategy"
       ]
     },
     "status": { "enum": ["valid", "invalid", "estimated", "error"] },
