@@ -5,6 +5,7 @@ import { Client, StreamableHTTPClientTransport } from "@modelcontextprotocol/cli
 
 import { createHttpApp } from "../apps/mcp-server/src/http.js";
 import { APP_RESOURCE_META, APP_RESOURCE_URI, assertPackagedAppHtml } from "../apps/mcp-server/src/app-resource.js";
+import { createStrategyDemoCase } from "../packages/config-core/src/strategy-demo-case.js";
 import { createTrainingConfig } from "../tests/fixtures/training-config.js";
 
 const EXPECTED_TOOLS = [
@@ -20,7 +21,7 @@ const APP_LAUNCHERS = [
   ...EXPECTED_TOOLS.map((name) => `open_${name}`),
 ];
 const REGISTERED_TOOLS = [...EXPECTED_TOOLS, "review_config_change",
-  "analyze_performance_evidence", "compose_analysis_report", ...APP_LAUNCHERS];
+  "analyze_performance_evidence", "assess_training_strategy", "compose_analysis_report", ...APP_LAUNCHERS];
 const FETCH_FORBIDDEN_PORTS = new Set([
   1, 7, 9, 11, 13, 15, 17, 19, 20, 21, 22, 23, 25, 37, 42, 43, 53, 69, 77, 79,
   87, 95, 101, 102, 103, 104, 109, 110, 111, 113, 115, 117, 119, 123, 135, 137,
@@ -70,7 +71,7 @@ try {
   await client.connect(transport);
   const listed = await client.listTools();
   assert.deepEqual(listed.tools.map(({ name }) => name).sort(), [...REGISTERED_TOOLS].sort());
-  checks.push({ check: "MCP 握手与枚举", result: "通过", detail: "九个计算 Tool 和七个自定义界面入口已注册" });
+  checks.push({ check: "MCP 握手与枚举", result: "通过", detail: `${REGISTERED_TOOLS.length - APP_LAUNCHERS.length} 个计算 Tool 和 ${APP_LAUNCHERS.length} 个自定义界面入口已注册` });
 
   const workbench = await client.callTool({ name: "open_config_workbench", arguments: {} });
   assert.equal(workbench.structuredContent?.status, "ready");
@@ -115,6 +116,16 @@ try {
   } });
   assert.match(report.structuredContent?.data?.markdown, /配置分析报告/);
   checks.push({ check: "性能证据与报告", result: "通过", detail: "非配置原因保留，Markdown 和结构化报告可读取" });
+  const strategy = await client.callTool({
+    name: "assess_training_strategy",
+    arguments: createStrategyDemoCase(),
+  });
+  assert.notEqual(strategy.isError, true);
+  assert.equal(strategy.structuredContent?.tool, "assess_training_strategy");
+  assert.equal(strategy.structuredContent?.status, "estimated");
+  assert.equal(strategy.structuredContent?.confidence, "theoretical");
+  assert.equal(strategy.structuredContent?.data?.real_execution, false);
+  checks.push({ check: "assess_training_strategy", result: "通过", detail: "合成案例返回理论评估的结构化结果" });
   checks.push({ check: "六个分析页面入口", result: "通过", detail: "全部为零输入自定义界面" });
 
   for (const name of EXPECTED_TOOLS) {
