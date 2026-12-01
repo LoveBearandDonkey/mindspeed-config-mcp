@@ -15,6 +15,7 @@ COPY apps/mcp-server/src ./apps/mcp-server/src
 COPY apps/mcp-server/ui/src ./apps/mcp-server/ui/src
 COPY apps/mcp-server/vite.config.js ./apps/mcp-server/vite.config.js
 COPY apps/web/config-relation-plane-baseline ./apps/web/config-relation-plane-baseline
+COPY apps/web/strategy-lab ./apps/web/strategy-lab
 COPY packages/config-core ./packages/config-core
 COPY packages/contracts ./packages/contracts
 
