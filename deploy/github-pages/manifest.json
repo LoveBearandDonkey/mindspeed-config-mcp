@@ -1,19 +1,19 @@
 {
     "schema_version":  "1.0",
-    "packaged_at_asia_shanghai":  "20261201-211123",
-    "product_version":  "v1.0.18",
+    "packaged_at_asia_shanghai":  "20261202-103216",
+    "product_version":  "v1.0.19",
     "entry":  "index.html",
     "bytes":  1954060,
-    "sha256":  "F0B565AC2D0D6EF539B3695D95859398A2A2500627D1B7C2D5FE95BD17682CD9",
+    "sha256":  "2316C99A1C99D2569AEEB4F3565A169CC2958B0651CC91C151196FBB66F51D55",
     "execution_mode":  "browser-local-config-core",
     "mcp_protocol_endpoint":  false,
     "source_snapshot":  {
                             "schema_version":  1,
-                            "sha256":  "9465e09893597c10a06148157673bbdd9c1d5ae7a7785ce65b644f78f3b4b5ba",
+                            "sha256":  "eec951bfebc5b6d736f3ed9a2b3bdd4776a56b511d67e54285982154ec0c7cc8",
                             "files":  [
                                           {
                                               "path":  "apps/mcp-server/package.json",
-                                              "sha256":  "8429aeb6387ea8022b0d351384ebb9a42bad3060c5a3062ed77d9fdd6b22f25b"
+                                              "sha256":  "ff34fea1206aa06df9ed07817d34e5ba2970b78610a575518f90e6aedc816cde"
                                           },
                                           {
                                               "path":  "apps/mcp-server/src/app-resource.js",
