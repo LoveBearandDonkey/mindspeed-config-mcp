@@ -49,6 +49,7 @@ const afterText = JSON.stringify({ ...config, parallel: { ...config.parallel, tp
 const source = (content) => ({ format: "json", name: "train.json", content });
 const expectedTools = [
   "analyze_performance_evidence",
+  "assess_training_strategy",
   "compose_analysis_report",
   "compute_rank_topology",
   "estimate_training_capacity",
